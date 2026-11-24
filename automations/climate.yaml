@@ -412,6 +412,7 @@
             - action: switch.turn_off
               target:
                 entity_id:
+                  - switch.floor_kitchen
                   - switch.floor_toilet
                   - switch.floor_bathroom
   mode: queued

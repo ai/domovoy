@@ -14,15 +14,15 @@
     - condition: state
       entity_id: input_boolean.stop
       state: 'off'
-    - condition: state
-      entity_id: input_boolean.cooling
-      state: 'on'
     - condition: or
       conditions:
         - condition: trigger
           id: midnight
         - condition: and
           conditions:
+            - condition: state
+              entity_id: input_boolean.cooling
+              state: 'on'
             - condition: time
               after: '20:00:00'
             - condition: numeric_state

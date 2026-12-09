@@ -200,7 +200,9 @@
     - action: climate.turn_off
       metadata: {}
       target:
-        entity_id: climate.ac_andrey
+        entity_id:
+          - climate.ac_andrey
+          - climate.ac_lounge
       data: {}
   mode: single
 

@@ -118,6 +118,53 @@
         fan_mode: auto
   mode: single
 
+- id: automation.ac_lounge_morning_heat
+  alias: Утренний прогрев квартиры
+  room: lounge
+  triggers:
+    - trigger: time
+      at:
+        entity_id: input_datetime.night_end
+        offset: '-01:30:00'
+  conditions:
+    - condition: state
+      entity_id: input_boolean.stop
+      state: 'off'
+    - condition: state
+      entity_id: input_boolean.heating
+      state: 'on'
+    - condition: state
+      entity_id: input_boolean.empty_home
+      state: 'off'
+    - condition: state
+      entity_id: input_boolean.cat_alone
+      state: 'off'
+    - condition: state
+      entity_id: climate.ac_lounge
+      state: 'off'
+    - condition: numeric_state
+      entity_id: sensor.temperature_lounge_temperature
+      below: 19.5
+  actions:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.ac_lounge
+    - wait_for_trigger:
+        - trigger: numeric_state
+          entity_id: sensor.temperature_lounge_temperature
+          above: 21
+      timeout: '02:00:00'
+      continue_on_timeout: true
+    - if:
+        - condition: state
+          entity_id: climate.ac_lounge
+          state: heat
+      then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.ac_lounge
+  mode: single
+
 - id: automation.ac_lounge_on_arrival
   alias: Включить кондиционер зала при возвращении домой
   room: lounge
@@ -248,6 +295,87 @@
                   entity_id: '{{ repeat.item.toggle }}'
   mode: restart
 
+- id: automation.bathroom_floor
+  alias: Тёплый пол в ванной
+  room: bathroom
+  triggers:
+    - trigger: numeric_state
+      id: bath
+      entity_id: sensor.bathroom_humidity_trend
+      above: 1
+    - trigger: time
+      id: morning
+      at:
+        entity_id: input_datetime.night_end
+        offset: '-00:30:00'
+    - trigger: time
+      id: morning
+      at: '10:30:00'
+    - trigger: template
+      id: dry
+      value_template: "{% set b = states('sensor.air_bathroom_humidity')|float(none) %}{% set k = states('sensor.home_background_humidity')|float(none) %}{{ is_state('switch.floor_bathroom', 'on') and now() - states.switch.floor_bathroom.last_changed >= timedelta(hours=1) and (b is none or k is none or (b - k) < 8) }}"
+      for:
+        hours: 0
+        minutes: 10
+        seconds: 0
+    - trigger: state
+      id: limit
+      entity_id: switch.floor_bathroom
+      to: 'on'
+      for:
+        hours: 2
+        minutes: 30
+        seconds: 0
+  conditions:
+    - condition: state
+      entity_id: input_boolean.stop
+      state: 'off'
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: bath
+            - condition: state
+              entity_id: input_boolean.heating
+              state: 'on'
+          sequence:
+            - action: switch.turn_on
+              target:
+                entity_id: switch.floor_bathroom
+        - conditions:
+            - condition: trigger
+              id: morning
+            - condition: time
+              weekday:
+                - mon
+                - tue
+                - wed
+                - thu
+                - fri
+            - condition: state
+              entity_id: input_boolean.heating
+              state: 'on'
+            - condition: state
+              entity_id: input_boolean.empty_home
+              state: 'off'
+            - condition: state
+              entity_id: input_boolean.cat_alone
+              state: 'off'
+          sequence:
+            - action: switch.turn_on
+              target:
+                entity_id: switch.floor_bathroom
+        - conditions:
+            - condition: trigger
+              id:
+                - dry
+                - limit
+          sequence:
+            - action: switch.turn_off
+              target:
+                entity_id: switch.floor_bathroom
+  mode: single
+
 - id: automation.bed_heater_auto_off
   alias: Выключить подогрев кровати через час
   room: bedroom
@@ -281,10 +409,6 @@
     - trigger: time
       at: '11:00:00'
       id: day_off
-    - trigger: sun
-      event: sunset
-      offset: '-00:03:00'
-      id: evening
     - trigger: state
       entity_id: input_boolean.empty_home
       from: 'on'
@@ -321,7 +445,6 @@
                 entity_id:
                   - switch.floor_kitchen
                   - switch.floor_toilet
-                  - switch.floor_bathroom
         - conditions:
             - condition: trigger
               id: day_start
@@ -338,9 +461,7 @@
           sequence:
             - action: switch.turn_on
               target:
-                entity_id:
-                  - switch.floor_toilet
-                  - switch.floor_bathroom
+                entity_id: switch.floor_toilet
         - conditions:
             - condition: trigger
               id: kitchen_off
@@ -354,27 +475,7 @@
           sequence:
             - action: switch.turn_off
               target:
-                entity_id:
-                  - switch.floor_kitchen
-                  - switch.floor_bathroom
-        - conditions:
-            - condition: trigger
-              id: evening
-            - condition: time
-              before: input_datetime.night_start
-            - condition: state
-              entity_id: input_boolean.empty_home
-              state: 'off'
-            - condition: state
-              entity_id: input_boolean.heating
-              state: 'on'
-            - condition: state
-              entity_id: input_boolean.cat_alone
-              state: 'off'
-          sequence:
-            - action: switch.turn_on
-              target:
-                entity_id: switch.floor_bathroom
+                entity_id: switch.floor_kitchen
         - conditions:
             - condition: trigger
               id: arrived
@@ -391,20 +492,6 @@
             - action: switch.turn_on
               target:
                 entity_id: switch.floor_toilet
-            - if:
-                - condition: not
-                  conditions:
-                    - condition: and
-                      conditions:
-                        - condition: time
-                          after: '11:00:00'
-                        - condition: sun
-                          before: sunset
-                          before_offset: '-00:03:00'
-              then:
-                - action: switch.turn_on
-                  target:
-                    entity_id: switch.floor_bathroom
         - conditions:
             - condition: trigger
               id: night
@@ -414,7 +501,6 @@
                 entity_id:
                   - switch.floor_kitchen
                   - switch.floor_toilet
-                  - switch.floor_bathroom
   mode: queued
 
 - id: automation.heating_cooling_interlock

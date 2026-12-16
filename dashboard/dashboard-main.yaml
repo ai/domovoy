@@ -736,6 +736,17 @@ views:
     max_columns: 3
     title: Общее
     cards: []
+    footer:
+      card:
+        type: custom:seasonal-scenes-card
+        mode: overlay
+        height: 240
+        background: none
+        holidays:
+          - newyear
+          - newyearseve
+        birthdays: Андрей:04-06,Катя:13-12,Эди:06.10
+        weather_entity: weather.weather_aemet
   - type: sections
     max_columns: 3
     title: Улица

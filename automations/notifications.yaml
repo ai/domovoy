@@ -589,6 +589,81 @@
           tag: doorbell
   mode: single
 
+- id: automation.stove_on_empty_home
+  alias: Плита включена, а дома никого
+  room: kitchen
+  triggers:
+    - trigger: state
+      entity_id: zone.home
+      to: '0'
+      id: empty
+    - trigger: numeric_state
+      entity_id: sensor.meter_panel_stove_power
+      above: 100
+      id: empty
+    - trigger: zone
+      entity_id: person.kate
+      zone: zone.near_home
+      event: leave
+      id: kate
+  conditions:
+    - condition: state
+      entity_id: input_boolean.stop
+      state: 'off'
+    - condition: numeric_state
+      entity_id: sensor.meter_panel_stove_power
+      above: 100
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: kate
+          sequence:
+            - action: notify.mobile_app_phone_pixel_9
+              data:
+                title: Плита
+                message: Плита включена, а ты уходишь
+                data:
+                  channel: Stove
+                  importance: high
+                  priority: high
+                  ttl: 0
+                  tag: stove
+                  color: red
+                  notification_icon: mdi:stove
+        - conditions:
+            - condition: trigger
+              id: empty
+            - condition: state
+              entity_id: zone.home
+              state: '0'
+          sequence:
+            - action: notify.mobile_app_phone_bedoll
+              data:
+                title: Плита
+                message: Плита включена, а дома никого
+                data:
+                  channel: Stove
+                  importance: high
+                  priority: high
+                  ttl: 0
+                  tag: stove
+                  color: red
+                  notification_icon: mdi:stove
+            - action: notify.mobile_app_phone_pixel_9
+              data:
+                title: Плита
+                message: Плита включена, а дома никого
+                data:
+                  channel: Stove
+                  importance: high
+                  priority: high
+                  ttl: 0
+                  tag: stove
+                  color: red
+                  notification_icon: mdi:stove
+  mode: single
+
 - id: automation.toilet_water_leak
   alias: Протечка воды в туалете
   room: toilet

@@ -14,20 +14,6 @@
       attribute: elevation
       below: 13
       id: low_sun
-    - trigger: time
-      at: '01:00:00'
-      id: heating_close
-    - trigger: state
-      entity_id: light.light_group_andrey
-      to: 'off'
-      for:
-        minutes: 5
-      id: heating_close
-    - trigger: time
-      at:
-        entity_id: input_datetime.night_end
-        offset: '-01:00:00'
-      id: heating_open
   conditions:
     - condition: state
       entity_id: input_boolean.stop
@@ -62,33 +48,6 @@
             - action: cover.open_cover
               target:
                 entity_id: cover.shutter_andrey
-        - conditions:
-            - condition: trigger
-              id: heating_close
-            - condition: state
-              entity_id: input_boolean.heating
-              state: 'on'
-            - condition: template
-              value_template: "{{ today_at('01:00') <= now() < today_at(states('input_datetime.night_end')) - timedelta(hours=1) }}"
-            - condition: state
-              entity_id: light.light_group_andrey
-              state: 'off'
-              for:
-                minutes: 5
-          sequence:
-            - action: cover.close_cover
-              target:
-                entity_id: cover.shutter_andrey
-        - conditions:
-            - condition: trigger
-              id: heating_open
-            - condition: state
-              entity_id: input_boolean.heating
-              state: 'on'
-          sequence:
-            - action: cover.open_cover
-              target:
-                entity_id: cover.shutter_andrey
   mode: single
 
 - id: automation.bedroom_shutter
@@ -105,9 +64,6 @@
         entity_id: input_datetime.night_end
         offset: '02:00:00'
       id: close
-    - trigger: sun
-      event: sunset
-      id: heating_close
   conditions:
     - condition: state
       entity_id: input_boolean.stop
@@ -146,18 +102,6 @@
                 entity_id: cover.shutter_bedroom
               data:
                 position: 10
-        - conditions:
-            - condition: trigger
-              id: heating_close
-            - condition: state
-              entity_id: input_boolean.heating
-              state: 'on'
-          sequence:
-            - action: cover.set_cover_position
-              target:
-                entity_id: cover.shutter_bedroom
-              data:
-                position: 25
   mode: single
 
 - id: automation.lounge_shutter

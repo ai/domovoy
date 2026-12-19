@@ -165,6 +165,42 @@
             entity_id: input_boolean.ac_lounge
   mode: single
 
+- id: automation.ac_lounge_night_off
+  alias: Выключить кондиционер зала ночью
+  room: lounge
+  triggers:
+    - trigger: time
+      at: '20:00:00'
+    - trigger: numeric_state
+      entity_id: sensor.ac_lounge_outside_temperature
+      below: 30
+    - trigger: time
+      at: '00:00:00'
+      id: midnight
+  conditions:
+    - condition: state
+      entity_id: input_boolean.stop
+      state: 'off'
+    - condition: or
+      conditions:
+        - condition: trigger
+          id: midnight
+        - condition: and
+          conditions:
+            - condition: state
+              entity_id: input_boolean.cooling
+              state: 'on'
+            - condition: time
+              after: '20:00:00'
+            - condition: numeric_state
+              entity_id: sensor.ac_lounge_outside_temperature
+              below: 30
+  actions:
+    - action: climate.turn_off
+      target:
+        entity_id: climate.ac_lounge
+  mode: single
+
 - id: automation.ac_lounge_on_arrival
   alias: Включить кондиционер зала при возвращении домой
   room: lounge

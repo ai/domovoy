@@ -124,6 +124,30 @@
         entity_id: script.children_morning_light
   mode: single
 
+- id: automation.children_sleep_light_off
+  alias: Выключить свет в детской в полночь после затухания
+  room: children
+  triggers:
+    - trigger: time
+      at: '00:00:00'
+  conditions:
+    - condition: state
+      entity_id: input_boolean.stop
+      state: 'off'
+    - condition: state
+      entity_id: light.light_children_shelving
+      state: 'on'
+    - alias: Осталась на 1% после медленного выключения
+      condition: numeric_state
+      entity_id: light.light_children_shelving
+      attribute: brightness
+      below: 4
+  actions:
+    - action: light.turn_off
+      target:
+        entity_id: light.light_group_children
+  mode: single
+
 - id: automation.children_sleep_light_stop_on_scene
   alias: Остановить затухание света в детской при смене сцены
   room: children

@@ -175,7 +175,7 @@ views:
             heading_style: title
           - type: tile
             entity: switch.wall_switch_toilet_l2
-            name: Общий
+            name: Общая
             icon: mdi:air-filter
             vertical: false
             tap_action:

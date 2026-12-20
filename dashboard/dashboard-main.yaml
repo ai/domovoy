@@ -1704,6 +1704,14 @@ views:
             features:
               - type: toggle
             features_position: bottom
+          - type: tile
+            entity: switch.wall_switch_toilet_l2
+            name: Обшая вытяжка
+            icon: mdi:fan
+            vertical: false
+            features:
+              - type: toggle
+            features_position: bottom
   - type: sections
     max_columns: 3
     title: Зал

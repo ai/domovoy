@@ -974,7 +974,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.intercom_ring_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.meter_flashes_battery
             name: Meter / Flashes
@@ -983,7 +983,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.meter_flashes_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.door_main_battery
             name: Door / Main
@@ -992,7 +992,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.door_main_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.temperature_andrey_battery
             name: Temperature / Andrey
@@ -1001,7 +1001,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.temperature_andrey_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.temperature_children_battery
             name: Temperature / Children
@@ -1010,7 +1010,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.temperature_children_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.temperature_kitchen_battery
             name: Temperature / Kitchen
@@ -1019,7 +1019,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.temperature_kitchen_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.temperature_lounge_battery
             name: Temperature / Lounge
@@ -1028,7 +1028,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.temperature_lounge_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.water_toilet_battery
             name: Water / Toilet
@@ -1037,7 +1037,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.water_toilet_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.water_bathroom_shelly_battery
             name: Water / Bathroom Shelly
@@ -1046,7 +1046,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.water_bathroom_shelly_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.water_kitchen_battery
             name: Water / Kitchen
@@ -1055,7 +1055,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.water_kitchen_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.water_toilet_shelly_battery
             name: Water / Toilet Shelly
@@ -1064,7 +1064,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.water_toilet_shelly_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.tempeture_entrance_battery
             name: Tempeture / Entrance
@@ -1073,7 +1073,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.tempeture_entrance_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.water_kitchen_shelly_battery
             name: Water / Kitchen Shelly
@@ -1082,7 +1082,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.water_kitchen_shelly_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.air_bathroom_battery
             name: Air / Bathroom
@@ -1091,7 +1091,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.air_bathroom_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.ir_toilet_battery
             name: IR / Toilet
@@ -1100,7 +1100,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.ir_toilet_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.presence_bathroom_battery
             name: Presence / Bathroom
@@ -1109,7 +1109,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.presence_bathroom_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.presence_entrance_battery
             name: Presence / Entrance
@@ -1118,7 +1118,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.presence_entrance_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.presence_toilet_battery
             name: Presence / Toilet
@@ -1127,7 +1127,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.presence_toilet_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.wall_switch_master_battery
             name: Wall Switch / Master
@@ -1136,7 +1136,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.wall_switch_master_battery
-                below: 70
+                below: 50
           - type: tile
             entity: sensor.water_bathroom_battery
             name: Water / Bathroom
@@ -1145,7 +1145,7 @@ views:
             visibility:
               - condition: numeric_state
                 entity: sensor.water_bathroom_battery
-                below: 70
+                below: 50
     cards: []
   - type: sections
     max_columns: 4

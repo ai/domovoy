@@ -960,6 +960,192 @@ views:
             grid_options:
               columns: 12
               rows: 2
+      - type: grid
+        cards:
+          - type: heading
+            heading: Батареи
+            heading_style: title
+            icon: mdi:battery-low
+          - type: tile
+            entity: sensor.intercom_ring_battery
+            name: Intercom / Ring
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.intercom_ring_battery
+                below: 70
+          - type: tile
+            entity: sensor.meter_flashes_battery
+            name: Meter / Flashes
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.meter_flashes_battery
+                below: 70
+          - type: tile
+            entity: sensor.door_main_battery
+            name: Door / Main
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.door_main_battery
+                below: 70
+          - type: tile
+            entity: sensor.temperature_andrey_battery
+            name: Temperature / Andrey
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.temperature_andrey_battery
+                below: 70
+          - type: tile
+            entity: sensor.temperature_children_battery
+            name: Temperature / Children
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.temperature_children_battery
+                below: 70
+          - type: tile
+            entity: sensor.temperature_kitchen_battery
+            name: Temperature / Kitchen
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.temperature_kitchen_battery
+                below: 70
+          - type: tile
+            entity: sensor.temperature_lounge_battery
+            name: Temperature / Lounge
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.temperature_lounge_battery
+                below: 70
+          - type: tile
+            entity: sensor.water_toilet_battery
+            name: Water / Toilet
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.water_toilet_battery
+                below: 70
+          - type: tile
+            entity: sensor.water_bathroom_shelly_battery
+            name: Water / Bathroom Shelly
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.water_bathroom_shelly_battery
+                below: 70
+          - type: tile
+            entity: sensor.water_kitchen_battery
+            name: Water / Kitchen
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.water_kitchen_battery
+                below: 70
+          - type: tile
+            entity: sensor.water_toilet_shelly_battery
+            name: Water / Toilet Shelly
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.water_toilet_shelly_battery
+                below: 70
+          - type: tile
+            entity: sensor.tempeture_entrance_battery
+            name: Tempeture / Entrance
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.tempeture_entrance_battery
+                below: 70
+          - type: tile
+            entity: sensor.water_kitchen_shelly_battery
+            name: Water / Kitchen Shelly
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.water_kitchen_shelly_battery
+                below: 70
+          - type: tile
+            entity: sensor.air_bathroom_battery
+            name: Air / Bathroom
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.air_bathroom_battery
+                below: 70
+          - type: tile
+            entity: sensor.ir_toilet_battery
+            name: IR / Toilet
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.ir_toilet_battery
+                below: 70
+          - type: tile
+            entity: sensor.presence_bathroom_battery
+            name: Presence / Bathroom
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.presence_bathroom_battery
+                below: 70
+          - type: tile
+            entity: sensor.presence_entrance_battery
+            name: Presence / Entrance
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.presence_entrance_battery
+                below: 70
+          - type: tile
+            entity: sensor.presence_toilet_battery
+            name: Presence / Toilet
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.presence_toilet_battery
+                below: 70
+          - type: tile
+            entity: sensor.wall_switch_master_battery
+            name: Wall Switch / Master
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.wall_switch_master_battery
+                below: 70
+          - type: tile
+            entity: sensor.water_bathroom_battery
+            name: Water / Bathroom
+            vertical: false
+            features_position: bottom
+            visibility:
+              - condition: numeric_state
+                entity: sensor.water_bathroom_battery
+                below: 70
     cards: []
   - type: sections
     max_columns: 4

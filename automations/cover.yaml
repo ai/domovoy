@@ -57,13 +57,7 @@
     - trigger: time
       at:
         entity_id: input_datetime.night_end
-        offset: '-01:00:00'
-      id: open
-    - trigger: time
-      at:
-        entity_id: input_datetime.night_end
         offset: '02:00:00'
-      id: close
   conditions:
     - condition: state
       entity_id: input_boolean.stop
@@ -71,37 +65,19 @@
     - condition: state
       entity_id: input_boolean.cat_alone
       state: 'off'
+    - condition: state
+      entity_id: input_boolean.cooling
+      state: 'on'
+    - condition: numeric_state
+      entity_id: cover.shutter_bedroom
+      attribute: current_position
+      above: 10
   actions:
-    - choose:
-        - conditions:
-            - condition: trigger
-              id: open
-            - condition: time
-              weekday:
-                - mon
-                - tue
-                - wed
-                - thu
-                - fri
-            - condition: state
-              entity_id: input_boolean.holidays
-              state: 'off'
-          sequence:
-            - action: cover.open_cover
-              target:
-                entity_id: cover.shutter_bedroom
-        - conditions:
-            - condition: trigger
-              id: close
-            - condition: state
-              entity_id: input_boolean.cooling
-              state: 'on'
-          sequence:
-            - action: cover.set_cover_position
-              target:
-                entity_id: cover.shutter_bedroom
-              data:
-                position: 10
+    - action: cover.set_cover_position
+      target:
+        entity_id: cover.shutter_bedroom
+      data:
+        position: 10
   mode: single
 
 - id: automation.lounge_shutter

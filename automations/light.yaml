@@ -137,11 +137,13 @@
     - condition: state
       entity_id: light.light_children_shelving
       state: 'on'
-    - alias: Осталась на 1% после медленного выключения
+      for:
+        minutes: 30
+    - alias: Ночная сцена или 1% после медленного выключения
       condition: numeric_state
       entity_id: light.light_children_shelving
       attribute: brightness
-      below: 4
+      below: 6
   actions:
     - action: light.turn_off
       target:

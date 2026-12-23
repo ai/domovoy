@@ -663,3 +663,25 @@
               target:
                 entity_id: switch.switch_bathroom_mirror_shelly_heater
   mode: single
+
+- id: automation.wall_switch_bathroom_floor
+  alias: Тёплый пол по кнопке вентилятора в ванной
+  room: bathroom
+  description: Реле вентилятора переключается самой кнопкой в момент нажатия, поэтому при долгом нажатии его нужно вернуть обратно
+  triggers:
+    - trigger: device
+      domain: shelly
+      device_id: 17682b222003304b636f481a417703d1
+      type: long_push
+      subtype: button2
+  conditions:
+    - condition: state
+      entity_id: input_boolean.stop
+      state: 'off'
+  actions:
+    - action: switch.toggle
+      target:
+        entity_id:
+          - switch.floor_bathroom_shelly
+          - switch.wall_switch_bathroom_shelly_fan
+  mode: single

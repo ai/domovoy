@@ -960,6 +960,195 @@ views:
             grid_options:
               columns: 12
               rows: 2
+          - type: picture-elements
+            image: data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7
+            aspect_ratio: 1145:500
+            elements:
+              - type: image
+                image_entity: image.vannaia_vacuum_q7_max_consell_de_cent_77
+                tap_action:
+                  action: more-info
+                  entity: image.vannaia_vacuum_q7_max_consell_de_cent_77
+                style:
+                  top: 49.6%
+                  left: 53.2%
+                  width: 110.4%
+                  transform: translate(-50%, -50%) rotate(-90deg)
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: tile
+            entity: sensor.vacuum_q7_max_sensor_time_left
+            name: Ресурс датчиков
+            icon: mdi:access-point
+            color: red
+            vertical: false
+            features_position: bottom
+            grid_options:
+              columns: 6
+              rows: 1
+            visibility:
+              - condition: numeric_state
+                entity: sensor.vacuum_q7_max_sensor_time_left
+                below: 0
+          - type: tile
+            entity: button.vacuum_q7_max_reset_sensor_consumable
+            name: Сбросить
+            icon: mdi:restore
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.vacuum_q7_max_reset_sensor_consumable
+              confirmation:
+                text: Датчики протёрты? Счётчик ресурса будет сброшен.
+            icon_tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.vacuum_q7_max_reset_sensor_consumable
+              confirmation:
+                text: Датчики протёрты? Счётчик ресурса будет сброшен.
+            color: grey
+            vertical: false
+            features_position: bottom
+            grid_options:
+              columns: 6
+              rows: 1
+            visibility:
+              - condition: numeric_state
+                entity: sensor.vacuum_q7_max_sensor_time_left
+                below: 0
+          - type: tile
+            entity: sensor.vacuum_q7_max_filter_time_left
+            name: Ресурс фильтра
+            icon: mdi:air-filter
+            color: red
+            vertical: false
+            features_position: bottom
+            grid_options:
+              columns: 6
+              rows: 1
+            visibility:
+              - condition: numeric_state
+                entity: sensor.vacuum_q7_max_filter_time_left
+                below: 0
+          - type: tile
+            entity: button.vacuum_q7_max_reset_air_filter_consumable
+            name: Сбросить
+            icon: mdi:restore
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.vacuum_q7_max_reset_air_filter_consumable
+              confirmation:
+                text: Фильтр заменён? Счётчик ресурса будет сброшен.
+            icon_tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.vacuum_q7_max_reset_air_filter_consumable
+              confirmation:
+                text: Фильтр заменён? Счётчик ресурса будет сброшен.
+            color: grey
+            vertical: false
+            features_position: bottom
+            grid_options:
+              columns: 6
+              rows: 1
+            visibility:
+              - condition: numeric_state
+                entity: sensor.vacuum_q7_max_filter_time_left
+                below: 0
+          - type: tile
+            entity: sensor.vacuum_q7_max_main_brush_time_left
+            name: Ресурс основной щётки
+            icon: mdi:broom
+            color: red
+            vertical: false
+            features_position: bottom
+            grid_options:
+              columns: 6
+              rows: 1
+            visibility:
+              - condition: numeric_state
+                entity: sensor.vacuum_q7_max_main_brush_time_left
+                below: 0
+          - type: tile
+            entity: button.vacuum_q7_max_reset_main_brush_consumable
+            name: Сбросить
+            icon: mdi:restore
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.vacuum_q7_max_reset_main_brush_consumable
+              confirmation:
+                text: Щётка заменена? Счётчик ресурса будет сброшен.
+            icon_tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.vacuum_q7_max_reset_main_brush_consumable
+              confirmation:
+                text: Щётка заменена? Счётчик ресурса будет сброшен.
+            color: grey
+            vertical: false
+            features_position: bottom
+            grid_options:
+              columns: 6
+              rows: 1
+            visibility:
+              - condition: numeric_state
+                entity: sensor.vacuum_q7_max_main_brush_time_left
+                below: 0
+          - type: tile
+            entity: sensor.vacuum_q7_max_side_brush_time_left
+            name: Ресурс боковой щётки
+            icon: mdi:broom
+            color: red
+            vertical: false
+            features_position: bottom
+            grid_options:
+              columns: 6
+              rows: 1
+            visibility:
+              - condition: numeric_state
+                entity: sensor.vacuum_q7_max_side_brush_time_left
+                below: 0
+          - type: tile
+            entity: button.vacuum_q7_max_reset_side_brush_consumable
+            name: Сбросить
+            icon: mdi:restore
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.vacuum_q7_max_reset_side_brush_consumable
+              confirmation:
+                text: Щётка заменена? Счётчик ресурса будет сброшен.
+            icon_tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.vacuum_q7_max_reset_side_brush_consumable
+              confirmation:
+                text: Щётка заменена? Счётчик ресурса будет сброшен.
+            color: grey
+            vertical: false
+            features_position: bottom
+            grid_options:
+              columns: 6
+              rows: 1
+            visibility:
+              - condition: numeric_state
+                entity: sensor.vacuum_q7_max_side_brush_time_left
+                below: 0
       - type: grid
         cards:
           - type: heading

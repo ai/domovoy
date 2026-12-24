@@ -194,6 +194,28 @@ views:
             hide_state: false
             vertical: false
             features_position: bottom
+            visibility:
+              - condition: not
+                conditions:
+                  - condition: numeric_state
+                    entity: sensor.fountain_dockstream_2_remaining_filter_day
+                    below: 0
+          - type: tile
+            grid_options:
+              columns: 6
+              rows: 1
+            entity: sensor.fountain_dockstream_2_remaining_filter_day
+            name: Осталось фильтра
+            icon: mdi:cup-water
+            show_entity_picture: false
+            hide_state: false
+            vertical: false
+            features_position: bottom
+            color: red
+            visibility:
+              - condition: numeric_state
+                entity: sensor.fountain_dockstream_2_remaining_filter_day
+                below: 0
           - type: tile
             grid_options:
               columns: 6

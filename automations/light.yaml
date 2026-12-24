@@ -463,6 +463,7 @@
     input:
       wall_switch: 6c51f1e787e491b6a61f24ff8f18f374
       light_group: light.light_group_toilet
+      manual_flag: input_boolean.stop_toilet
       color_temp: sensor.private_room_light_color_temp
       night_scene: scene.toilet_night_light
       scenes:

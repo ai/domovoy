@@ -253,6 +253,7 @@
           - light.light_group_toilet
           - light.light_group_kitchen
           - light.light_group_bedroom
+          - light.light_group_bedroom_ceiling
           - light.light_group_lounge
           - light.light_group_children
           - light.light_group_entrance
@@ -267,7 +268,6 @@
           - switch.floor_lounge
           - switch.floor_kitchen
           - switch.floor_toilet
-          - switch.wall_switch_bedroom
           - switch.plug_bed_heater
           - switch.plug_andrey_heater
       data: {}

@@ -45,8 +45,6 @@
   room: bedroom
   name: Верхний свет
   entities:
-    switch.wall_switch_bedroom:
-      state: 'on'
     light.light_yellow_lamp_1:
       state: 'on'
       brightness: 255
@@ -57,7 +55,12 @@
       brightness: 255
       color_mode: color_temp
       color_temp_kelvin: 4000
-    light.light_bedroom_ceiling:
+    light.light_bedroom_ceiling_1:
+      state: 'on'
+      brightness: 255
+      color_mode: color_temp
+      color_temp_kelvin: 4000
+    light.light_bedroom_ceiling_2:
       state: 'on'
       brightness: 255
       color_mode: color_temp
@@ -78,7 +81,9 @@
       brightness: 5
       color_mode: color_temp
       color_temp_kelvin: 2202
-    switch.wall_switch_bedroom:
+    light.light_bedroom_ceiling_1:
+      state: 'off'
+    light.light_bedroom_ceiling_2:
       state: 'off'
   icon: mdi:weather-night
 
@@ -96,7 +101,9 @@
       brightness: 255
       color_mode: color_temp
       color_temp_kelvin: 2202
-    switch.wall_switch_bedroom:
+    light.light_bedroom_ceiling_1:
+      state: 'off'
+    light.light_bedroom_ceiling_2:
       state: 'off'
   icon: mdi:lightbulb-on
 

@@ -319,9 +319,9 @@
       light_group: light.light_group_bedroom
       before_on: []
       after_off:
-        - action: switch.turn_off
+        - action: light.turn_off
           target:
-            entity_id: switch.wall_switch_bedroom
+            entity_id: light.light_group_bedroom_ceiling
       night_scene: scene.bedroom_night_light
       scenes:
         - scene.bedroom_normal_light

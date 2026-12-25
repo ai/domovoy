@@ -1378,7 +1378,7 @@ views:
               - type: light-brightness
               - type: light-color-temp
           - type: tile
-            entity: light.light_bedroom_ceiling
+            entity: light.light_group_bedroom_ceiling
             name: Сверху
             icon: mdi:wall-sconce-flat
             vertical: false
